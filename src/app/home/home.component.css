@@ -1,0 +1,271 @@
+/* Amazon-style Home Page */
+
+/* Service Feature Cards - Black Edition */
+.feature-card {
+    transition: all 0.3s ease;
+    border: 1px solid #333 !important;
+    background: #000000;
+    border-radius: 12px !important;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+    border-color: #555 !important;
+}
+
+.feature-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    background: rgba(255, 255, 255, 0.1) !important;
+    /* Semi-transparent white for dark mode */
+}
+
+/* Override boostrap text colors for better contrast on black */
+.feature-icon-wrapper.text-primary {
+    color: #5c9aff !important;
+}
+
+.feature-icon-wrapper.text-success {
+    color: #4ade80 !important;
+}
+
+.feature-icon-wrapper.text-warning {
+    color: #facc15 !important;
+}
+
+.feature-icon-wrapper.text-danger {
+    color: #f87171 !important;
+}
+
+.feature-card:hover .feature-icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.feature-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    /* White text */
+}
+
+.feature-desc {
+    font-size: 0.85rem;
+    color: #aeaeae;
+    /* Light gray text */
+}
+
+
+
+/* Gradient Fade for Carousel Bottom */
+.mask-bottom-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 350px;
+    background: linear-gradient(to bottom, transparent, #eaeded);
+    /* Match background color */
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* General Page Background to match fade */
+:host {
+    display: block;
+    background-color: #eaeded;
+    min-height: 100vh;
+}
+
+.card {
+    transition: transform 0.2s;
+    background-color: #fff;
+}
+
+.card-title {
+    font-size: 21px;
+    line-height: 27px;
+}
+
+a {
+    color: #007185;
+}
+
+a:hover {
+    color: #c7511f;
+    text-decoration: underline !important;
+}
+
+/* Deal of the Day Section */
+.deal-section {
+    background: linear-gradient(45deg, #111, #222);
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.deal-content {
+    padding: 3rem;
+}
+
+.deal-tag {
+    background: #dc3545;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.deal-img-wrapper {
+    height: 300px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.deal-img {
+    max-height: 80%;
+    max-width: 80%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.deal-img-wrapper:hover .deal-img {
+    transform: scale(1.1);
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    background-color: #232f3e;
+    color: white;
+    padding: 4rem 0;
+    border-radius: 12px;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #febd69;
+}
+
+.btn-warning {
+    background-color: #febd69;
+    border-color: #a88734 #9c7e31 #846a29;
+    color: #111;
+}
+
+.btn-warning:hover {
+    background-color: #f7ca00;
+}
+
+.section-title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #febd69;
+}
+
+.product-img {
+    height: 200px;
+    object-fit: contain;
+    padding: 1rem;
+}
+
+/* Category Section */
+.category-card {
+    height: 250px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-img {
+    transform: scale(1.1);
+}
+
+.category-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.category-card:hover .category-overlay {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.category-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.category-card:hover .category-title {
+    border-color: #febd69;
+}
+
+/* Testimonial Section */
+.testimonial-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 2rem;
+    height: 100%;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.user-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}

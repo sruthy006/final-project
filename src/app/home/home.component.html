@@ -1,0 +1,228 @@
+<div class="container-fluid p-0 mb-5">
+    <app-carousel></app-carousel>
+</div>
+
+<!-- Service Features Section -->
+<div class="container mb-5" style="margin-top: -50px; position: relative; z-index: 20;">
+    <div class="row g-4 justify-content-center">
+        <!-- Free Shipping -->
+        <div class="col-md-3 col-sm-6">
+            <div class="feature-card p-4 shadow-sm h-100 d-flex flex-column align-items-center text-center">
+                <div class="feature-icon-wrapper bg-primary bg-opacity-10 text-primary mb-3">
+                    <i class="bi bi-truck fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="feature-title mb-1">Free Shipping</h6>
+                    <p class="feature-desc mb-0">On all orders over $50</p>
+                </div>
+            </div>
+        </div>
+        <!-- Secure Payment -->
+        <div class="col-md-3 col-sm-6">
+            <div class="feature-card p-4 shadow-sm h-100 d-flex flex-column align-items-center text-center">
+                <div class="feature-icon-wrapper bg-success bg-opacity-10 text-success mb-3">
+                    <i class="bi bi-shield-check fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="feature-title mb-1">Secure Payment</h6>
+                    <p class="feature-desc mb-0">100% secure payment</p>
+                </div>
+            </div>
+        </div>
+        <!-- 24/7 Support -->
+        <div class="col-md-3 col-sm-6">
+            <div class="feature-card p-4 shadow-sm h-100 d-flex flex-column align-items-center text-center">
+                <div class="feature-icon-wrapper bg-warning bg-opacity-10 text-warning mb-3">
+                    <i class="bi bi-headset fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="feature-title mb-1">24/7 Support</h6>
+                    <p class="feature-desc mb-0">Dedicated support</p>
+                </div>
+            </div>
+        </div>
+        <!-- Money Back -->
+        <div class="col-md-3 col-sm-6">
+            <div class="feature-card p-4 shadow-sm h-100 d-flex flex-column align-items-center text-center">
+                <div class="feature-icon-wrapper bg-danger bg-opacity-10 text-danger mb-3">
+                    <i class="bi bi-arrow-counterclockwise fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="feature-title mb-1">Money Back</h6>
+                    <p class="feature-desc mb-0">If goods have problems</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+
+    <!-- Deal of the Day -->
+    <div class="deal-section mb-5 shadow-lg" *ngIf="featuredProduct1">
+        <div class="row g-0 align-items-center">
+            <div class="col-md-6 order-2 order-md-1">
+                <div class="deal-content">
+                    <span class="deal-tag mb-3 d-inline-block">Deal of the Day</span>
+                    <h2 class="display-5 fw-bold mb-3">{{featuredProduct1.title}}</h2>
+                    <p class="lead mb-4 text-light opacity-75">{{featuredProduct1.description}}</p>
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <span class="h2 mb-0 text-warning">{{featuredProduct1.price | currency}}</span>
+                        <span class="text-decoration-line-through opacity-50">{{featuredProduct1.price * 1.2 |
+                            currency}}</span>
+                    </div>
+                    <button class="btn btn-warning btn-lg rounded-pill px-5"
+                        [routerLink]="['/singlelist-view', featuredProduct1.id]">
+                        Shop Now
+                    </button>
+                    <!-- Timer (Visual only) -->
+                    <div class="mt-4 pt-4 border-top border-secondary">
+                        <p class="small text-uppercase letter-spacing-2 mb-2">Hurry, offer ends in:</p>
+                        <div class="d-flex gap-3">
+                            <div class="text-center">
+                                <span class="h3 fw-bold d-block mb-0">05</span>
+                                <small>Hours</small>
+                            </div>
+                            <div class="text-center">
+                                <span class="h3 fw-bold d-block mb-0">42</span>
+                                <small>Mins</small>
+                            </div>
+                            <div class="text-center">
+                                <span class="h3 fw-bold d-block mb-0">18</span>
+                                <small>Secs</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 order-1 order-md-2">
+                <div class="deal-img-wrapper">
+                    <img [src]="featuredProduct1.thumbnail" [alt]="featuredProduct1.title" class="deal-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop by Category -->
+    <div class="mb-5">
+        <h3 class="text-center fw-bold section-title">Shop by Category</h3>
+        <div class="row g-4">
+            <!-- Electronics -->
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1498049381929-7232985a95f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                        alt="Electronics" class="category-img">
+                    <div class="category-overlay">
+                        <h4 class="category-title">Electronics</h4>
+                    </div>
+                </div>
+            </div>
+            <!-- Fashion -->
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                        alt="Fashion" class="category-img">
+                    <div class="category-overlay">
+                        <h4 class="category-title">Fashion</h4>
+                    </div>
+                </div>
+            </div>
+            <!-- Home & Living -->
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                        alt="Home & Living" class="category-img">
+                    <div class="category-overlay">
+                        <h4 class="category-title">Home & Living</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Testimonials -->
+    <div class="mb-5">
+        <h3 class="text-center fw-bold section-title">What Our Customers Say</h3>
+        <div class="row g-4">
+            <!-- Testimonial 1 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User 1" class="user-img">
+                        <div>
+                            <h6 class="mb-0 fw-bold">Sarah Johnson</h6>
+                            <div class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Amazing service! The delivery was super fast and the product quality
+                        exceeded my expectations. Will definitely shop here again."</p>
+                </div>
+            </div>
+            <!-- Testimonial 2 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User 2" class="user-img">
+                        <div>
+                            <h6 class="mb-0 fw-bold">Michael Chen</h6>
+                            <div class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Great selection of electronics. I found exactly what I was looking for
+                        at a very competitive price. Customer support was very helpful."</p>
+                </div>
+            </div>
+            <!-- Testimonial 3 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User 3" class="user-img">
+                        <div>
+                            <h6 class="mb-0 fw-bold">Emily Davis</h6>
+                            <div class="text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"I love the fashion collection here. Trendy styles and good quality
+                        materials. The return policy is also very hassle-free."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-section text-center mb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <h3 class="fw-bold mb-3">Subscribe to our Newsletter</h3>
+                    <p class="mb-4 text-white-50">Get the latest updates, new arrivals and special offers.</p>
+                    <div class="input-group mb-3 w-75 mx-auto">
+                        <input type="email" class="form-control form-control-lg" placeholder="Your email address"
+                            aria-label="Your email address">
+                        <button class="btn btn-warning px-4 fw-bold" type="button">Subscribe</button>
+                    </div>
+                    <small class="text-white-50">We'll never share your email with anyone else.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
